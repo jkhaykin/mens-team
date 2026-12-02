@@ -1,10 +1,13 @@
-# Free Supabase projects pause after ~7 days without activity, which would
-# break member sign-in. This pings the database twice a week to keep it awake.
+# Free Supabase projects pause after a week of low activity, which would
+# break member sign-in. Supabase says "a few user requests to the database
+# each day" is enough; twice a week was not (pause warning, 2026-12-02).
+# So this pings four times a day. GitHub often runs scheduled jobs hours
+# late or skips some, so several a day keeps at least one or two daily.
 name: Keep members database awake
 
 on:
   schedule:
-    - cron: "17 15 * * 1,4"   # Mondays and Thursdays, 15:17 UTC
+    - cron: "17 */6 * * *"   # every 6 hours (00:17, 06:17, 12:17, 18:17 UTC)
   workflow_dispatch:
 
 permissions: {}
